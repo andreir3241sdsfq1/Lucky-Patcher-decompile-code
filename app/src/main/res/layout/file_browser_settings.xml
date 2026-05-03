@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:padding="15dp"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <TextView
+        android:textSize="22dp"
+        android:textStyle="bold"
+        android:textColor="#ffffff"
+        android:id="@+id/zagolovok"
+        android:paddingLeft="5dp"
+        android:paddingRight="5dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Settings"/>
+    <TextView
+        android:id="@+id/line0"
+        android:background="#a0a0a0"
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:text=""
+        android:layout_alignParentLeft="true"
+        android:layout_alignParentTop="true"/>
+    <CheckBox
+        android:id="@+id/showOnlyUsedFiles"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="15dp"
+        android:text="Show only files used by Lucky Patcher"/>
+    <CheckBox
+        android:id="@+id/showFolderFirst"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="5dp"
+        android:text="show folders first"/>
+    <TextView
+        android:textSize="16dp"
+        android:textStyle="bold"
+        android:textColor="#feeb9c"
+        android:id="@+id/sort_setting_text"
+        android:paddingLeft="5dp"
+        android:paddingRight="5dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="5dp"
+        android:text="Sort order of files"/>
+    <RadioGroup
+        android:id="@+id/radioGroup"
+        android:paddingLeft="15dp"
+        android:paddingRight="15dp"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+        <RadioButton
+            android:id="@+id/radioButtonName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="by Name"/>
+        <RadioButton
+            android:id="@+id/radioButtonTime"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="by Time"/>
+    </RadioGroup>
+</LinearLayout>

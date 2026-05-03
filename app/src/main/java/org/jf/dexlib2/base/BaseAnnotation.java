@@ -1,0 +1,40 @@
+package org.jf.dexlib2.base;
+
+import java.util.Comparator;
+import org.jf.dexlib2.iface.Annotation;
+import org.jf.util.CollectionUtils;
+import p083.C3000;
+
+/* JADX INFO: loaded from: classes.dex */
+public abstract class BaseAnnotation implements Annotation {
+    public static final Comparator<? super Annotation> BY_TYPE = new Comparator<Annotation>() { // from class: org.jf.dexlib2.base.BaseAnnotation.1
+        @Override // java.util.Comparator
+        public int compare(Annotation annotation, Annotation annotation2) {
+            return annotation.getType().compareTo(annotation2.getType());
+        }
+    };
+
+    @Override // org.jf.dexlib2.iface.Annotation
+    public boolean equals(Object obj) {
+        if (!(obj instanceof Annotation)) {
+            return false;
+        }
+        Annotation annotation = (Annotation) obj;
+        return getVisibility() == annotation.getVisibility() && getType().equals(annotation.getType()) && getElements().equals(annotation.getElements());
+    }
+
+    @Override // org.jf.dexlib2.iface.Annotation
+    public int hashCode() {
+        return (((getVisibility() * 31) + getType().hashCode()) * 31) + getElements().hashCode();
+    }
+
+    @Override // org.jf.dexlib2.iface.Annotation, java.lang.Comparable
+    public int compareTo(Annotation annotation) {
+        int iM8001 = C3000.m8001(getVisibility(), annotation.getVisibility());
+        if (iM8001 != 0) {
+            return iM8001;
+        }
+        int iCompareTo = getType().compareTo(annotation.getType());
+        return iCompareTo != 0 ? iCompareTo : CollectionUtils.compareAsSet(getElements(), annotation.getElements());
+    }
+}

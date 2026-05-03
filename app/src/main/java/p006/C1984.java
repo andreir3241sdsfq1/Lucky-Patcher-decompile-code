@@ -1,0 +1,28 @@
+package p006;
+
+import p005.C1956;
+import p014.InterfaceC2115;
+import p138.EnumC4442;
+
+/* JADX INFO: renamed from: ʻˆ.ʼʼ, reason: contains not printable characters */
+/* JADX INFO: loaded from: classes.dex */
+public class C1984 extends AbstractC1982 implements InterfaceC2115 {
+    public C1984(C1956 c1956, EnumC4442 enumC4442, int i) {
+        super(c1956, enumC4442, i);
+    }
+
+    @Override // p013.InterfaceC2095
+    public int getInlineIndex() {
+        return this.f6232.m5688(this.f6234 + 2);
+    }
+
+    @Override // p013.InterfaceC2106
+    public int getRegisterCount() {
+        return this.f6232.m5687(this.f6234 + 1);
+    }
+
+    @Override // p013.InterfaceC2101
+    public int getStartRegister() {
+        return this.f6232.m5688(this.f6234 + 4);
+    }
+}

@@ -1,0 +1,3 @@
+rootProject.name = ' LP  Installer '
+
+include 'app'

@@ -1,0 +1,61 @@
+package androidx.coordinatorlayout.widget;
+
+import android.graphics.Matrix;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.ViewParent;
+
+/* JADX INFO: renamed from: androidx.coordinatorlayout.widget.ʽ, reason: contains not printable characters */
+/* JADX INFO: loaded from: classes.dex */
+public class C0417 {
+
+    /* JADX INFO: renamed from: ʻ, reason: contains not printable characters */
+    private static final ThreadLocal<Matrix> f1843 = new ThreadLocal<>();
+
+    /* JADX INFO: renamed from: ʼ, reason: contains not printable characters */
+    private static final ThreadLocal<RectF> f1844 = new ThreadLocal<>();
+
+    /* JADX INFO: renamed from: ʻ, reason: contains not printable characters */
+    public static void m1389(ViewGroup viewGroup, View view, Rect rect) {
+        rect.set(0, 0, view.getWidth(), view.getHeight());
+        m1391(viewGroup, view, rect);
+    }
+
+    /* JADX INFO: renamed from: ʼ, reason: contains not printable characters */
+    private static void m1390(ViewParent viewParent, View view, Matrix matrix) {
+        Object parent = view.getParent();
+        if ((parent instanceof View) && parent != viewParent) {
+            m1390(viewParent, (View) parent, matrix);
+            matrix.preTranslate(-r0.getScrollX(), -r0.getScrollY());
+        }
+        matrix.preTranslate(view.getLeft(), view.getTop());
+        if (view.getMatrix().isIdentity()) {
+            return;
+        }
+        matrix.preConcat(view.getMatrix());
+    }
+
+    /* JADX INFO: renamed from: ʽ, reason: contains not printable characters */
+    static void m1391(ViewGroup viewGroup, View view, Rect rect) {
+        ThreadLocal<Matrix> threadLocal = f1843;
+        Matrix matrix = threadLocal.get();
+        if (matrix == null) {
+            matrix = new Matrix();
+            threadLocal.set(matrix);
+        } else {
+            matrix.reset();
+        }
+        m1390(viewGroup, view, matrix);
+        ThreadLocal<RectF> threadLocal2 = f1844;
+        RectF rectF = threadLocal2.get();
+        if (rectF == null) {
+            rectF = new RectF();
+            threadLocal2.set(rectF);
+        }
+        rectF.set(rect);
+        matrix.mapRect(rectF);
+        rect.set((int) (rectF.left + 0.5f), (int) (rectF.top + 0.5f), (int) (rectF.right + 0.5f), (int) (rectF.bottom + 0.5f));
+    }
+}

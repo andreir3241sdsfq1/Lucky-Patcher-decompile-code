@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_pressed="true">
+        <layer-list>
+            <item>
+                <shape>
+                    <gradient
+                        android:startColor="#33696969"
+                        android:endColor="#33b3b3b3"
+                        android:angle="270"/>
+                </shape>
+            </item>&gt; 
+            <item
+                android:gravity="left"
+                android:drawable="@drawable/outline_fact_check_white_24"
+                android:top="0dp"
+                android:bottom="10dp"/>
+        </layer-list>
+    </item>
+    <item android:state_focused="true">
+        <layer-list>
+            <item>
+                <shape>
+                    <gradient
+                        android:startColor="#33696969"
+                        android:endColor="#33b3b3b3"
+                        android:angle="270"/>
+                </shape>
+            </item>
+            <item
+                android:gravity="left"
+                android:drawable="@drawable/outline_fact_check_white_24"
+                android:top="0dp"
+                android:bottom="10dp"/>
+        </layer-list>
+    </item>
+    <item android:state_enabled="true">
+        <layer-list>
+            <item>
+                <shape>
+                    <gradient
+                        android:startColor="#00000000"
+                        android:endColor="#00000000"
+                        android:angle="270"/>
+                </shape>
+            </item>
+            <item
+                android:gravity="left"
+                android:drawable="@drawable/outline_fact_check_white_24"
+                android:top="0dp"
+                android:bottom="10dp"/>
+        </layer-list>
+    </item>
+</selector>
